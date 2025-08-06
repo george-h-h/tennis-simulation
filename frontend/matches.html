@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tennis Simulation - Match Center</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>🎾 Tennis Simulation</h1>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/players" class="nav-link">Players</a>
+                <a href="/matches" class="nav-link active">Matches</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Match Center Content -->
+    <div class="container">
+        <div class="page-header">
+            <h2>Match Center</h2>
+            <p>Simulate matches and view results</p>
+        </div>
+
+        <!-- Match Simulation Form -->
+        <div class="form-section" id="simulateSection">
+            <div class="simulation-tabs">
+                <button class="tab-btn active" data-tab="traditional">Traditional Simulation</button>
+                <button class="tab-btn" data-tab="pointByPoint">Point-by-Point Simulation</button>
+                <button class="tab-btn" data-tab="resume">Resume Match</button>
+                <button class="tab-btn" data-tab="history">Match History</button>
+            </div>
+
+            <!-- Traditional Match Simulation -->
+            <div class="tab-content active" id="traditionalTab">
+                <h3>Simulate Complete Match</h3>
+                <form id="matchForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="player1Select">Player 1:</label>
+                            <select id="player1Select" required>
+                                <option value="">Select Player 1...</option>
+                            </select>
+                            <div class="error" id="player1Error"></div>
+                        </div>
+
+                        <div class="vs-indicator">
+                            <span class="vs-text">VS</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="player2Select">Player 2:</label>
+                            <select id="player2Select" required>
+                                <option value="">Select Player 2...</option>
+                            </select>
+                            <div class="error" id="player2Error"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bestOfSelect">Match Format:</label>
+                        <div class="format-options">
+                            <div class="radio-option">
+                                <input type="radio" id="bestOf3" name="bestOf" value="3" checked>
+                                <label for="bestOf3">Best of 3 Sets</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="bestOf5" name="bestOf" value="5">
+                                <label for="bestOf5">Best of 5 Sets</label>
+                            </div>
+                        </div>
+                        <div class="error" id="bestOfError"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="simulateBtn">🎾 Simulate Complete Match</button>
+                    </div>
+                </form>
+
+                <div class="success" id="matchSuccessMessage"></div>
+            </div>
+
+            <!-- Point-by-Point Simulation -->
+            <div class="tab-content" id="pointByPointTab">
+                <h3>Interactive Point-by-Point Simulation</h3>
+
+                <!-- Setup Form -->
+                <form id="pointSimulationSetup">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pointPlayer1Select">Player 1:</label>
+                            <select id="pointPlayer1Select" required>
+                                <option value="">Select Player 1...</option>
+                            </select>
+                        </div>
+
+                        <div class="vs-indicator">
+                            <span class="vs-text">VS</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pointPlayer2Select">Player 2:</label>
+                            <select id="pointPlayer2Select" required>
+                                <option value="">Select Player 2...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Match Format:</label>
+                        <div class="format-options">
+                            <div class="radio-option">
+                                <input type="radio" id="pointBestOf3" name="pointBestOf" value="3" checked>
+                                <label for="pointBestOf3">Best of 3 Sets</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="pointBestOf5" name="pointBestOf" value="5">
+                                <label for="pointBestOf5">Best of 5 Sets</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="createPointMatchBtn">🎾 Create Match</button>
+                    </div>
+                </form>
+
+                <div class="error" id="pointSimulationError" style="display: none;"></div>
+
+                <!-- Match Info -->
+                <div id="matchInfo" style="display: none;" class="match-info-card">
+                    <h4>Current Match</h4>
+                    <div class="player-names">
+                        <span id="player1Name" class="player-name"></span>
+                        <span class="vs-text">vs</span>
+                        <span id="player2Name" class="player-name"></span>
+                    </div>
+                </div>
+
+                <!-- Simulation Controls -->
+                <div id="simulationControls" style="display: none;" class="simulation-controls">
+                    <div class="control-buttons">
+                        <button id="nextPointBtn" class="btn btn-primary">🎾 Next Point</button>
+                        <button id="autoSimulateBtn" class="btn btn-secondary">⚡ Auto Simulate</button>
+                        <button id="simulateToEndBtn" class="btn btn-info">⏭️ Simulate to End</button>
+                        <button id="resetMatchBtn" class="btn btn-danger">🔄 Reset Match</button>
+                    </div>
+                </div>
+
+                <!-- Score Display -->
+                <div id="scoreDisplay" style="display: none;" class="score-display">
+                    <div class="match-status">
+                        <h4 id="matchStatus">Match starting...</h4>
+                    </div>
+
+                    <!-- Current Server Display -->
+                    <div id="currentServerDisplay" class="current-server" style="display: none;">
+                        <div class="server-info">
+                            <span class="server-label">Current Server:</span>
+                            <span id="currentServerName" class="server-name"></span>
+                            <span class="server-icon">🎾</span>
+                        </div>
+                    </div>
+
+                    <div class="scores-grid">
+                        <div id="setScores" class="score-section"></div>
+                        <div id="gameScores" class="score-section"></div>
+                        <div id="pointScores" class="score-section"></div>
+                    </div>
+
+                    <div id="lastPoint" class="last-point-display"></div>
+                </div>
+            </div>
+
+            <!-- Resume Match -->
+            <div class="tab-content" id="resumeTab" style="display: none;">
+                <h3>Resume Match</h3>
+                <p>Select a match to resume from the list below:</p>
+
+                <!-- Resume Match List -->
+                <div id="resumeMatchList" class="matches-list">
+                    <div class="loading">Loading resumable matches...</div>
+                </div>
+
+                <!-- Selected Match Info -->
+                <div id="selectedMatchInfo" class="match-info-card" style="display: none;">
+                    <h4>Selected Match</h4>
+                    <div class="player-names">
+                        <span id="resumePlayer1Name" class="player-name"></span>
+                        <span class="vs-text">vs</span>
+                        <span id="resumePlayer2Name" class="player-name"></span>
+                    </div>
+
+                    <div class="match-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Format:</span>
+                            <span id="resumeMatchFormat" class="detail-value"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Score:</span>
+                            <span id="resumeMatchScore" class="detail-value"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="resumeMatchBtn" class="btn btn-success">▶️ Resume Match</button>
+                    </div>
+                </div>
+
+                <!-- Match Info (shown after resuming) -->
+                <div id="resumeMatchInfo" style="display: none;" class="match-info-card">
+                    <h4>Current Match</h4>
+                    <div class="player-names">
+                        <span id="resumeCurrentPlayer1Name" class="player-name"></span>
+                        <span class="vs-text">vs</span>
+                        <span id="resumeCurrentPlayer2Name" class="player-name"></span>
+                    </div>
+                </div>
+
+                <!-- Simulation Controls (shown after resuming) -->
+                <div id="resumeSimulationControls" style="display: none;" class="simulation-controls">
+                    <div class="control-buttons">
+                        <button id="resumeNextPointBtn" class="btn btn-primary">🎾 Next Point</button>
+                        <button id="resumeAutoSimulateBtn" class="btn btn-secondary">⚡ Auto Simulate</button>
+                        <button id="resumeSimulateToEndBtn" class="btn btn-info">⏭️ Simulate to End</button>
+                        <button id="resumeResetMatchBtn" class="btn btn-danger">🔄 Reset Match</button>
+                    </div>
+                </div>
+
+                <!-- Score Display (shown after resuming) -->
+                <div id="resumeScoreDisplay" style="display: none;" class="score-display">
+                    <div class="match-status">
+                        <h4 id="resumeMatchStatus">Match starting...</h4>
+                    </div>
+
+                    <!-- Current Server Display -->
+                    <div id="resumeCurrentServerDisplay" class="current-server" style="display: none;">
+                        <div class="server-info">
+                            <span class="server-label">Current Server:</span>
+                            <span id="resumeCurrentServerName" class="server-name"></span>
+                            <span class="server-icon">🎾</span>
+                        </div>
+                    </div>
+
+                    <div class="scores-grid">
+                        <div id="resumeSetScores" class="score-section"></div>
+                        <div id="resumeGameScores" class="score-section"></div>
+                        <div id="resumePointScores" class="score-section"></div>
+                    </div>
+
+                    <div id="resumeLastPoint" class="last-point-display"></div>
+                </div>
+            </div>
+
+            <!-- Match History -->
+            <div class="tab-content" id="historyTab" style="display: none;">
+                <h3>Match History</h3>
+                <div class="matches-section">
+                    <div class="section-header">
+                        <h3>Match History</h3>
+                        <div class="match-filters">
+                            <select id="playerFilter">
+                                <option value="">All Players</option>
+                            </select>
+                            <select id="formatFilter">
+                                <option value="">All Formats</option>
+                                <option value="3">Best of 3</option>
+                                <option value="5">Best of 5</option>
+                            </select>
+                            <select id="resultFilter">
+                                <option value="">All Results</option>
+                                <option value="tiebreak">With Tiebreaks</option>
+                                <option value="straight">Straight Sets</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="matchesList" class="matches-list">
+                        <div class="loading">Loading matches...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Breakdown Section -->
+        <div class="game-breakdown" id="gameBreakdown" style="display: none;">
+            <h3>📊 Match Breakdown</h3>
+            <div id="gameBreakdownContent"></div>
+        </div>
+    </div>
+
+    <script type="module" src="js/MatchManager.js"></script>
+</body>
+</html>

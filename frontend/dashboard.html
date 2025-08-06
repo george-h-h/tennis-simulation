@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tennis Simulation - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>🎾 Tennis Simulation</h1>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link active">Dashboard</a>
+                <a href="/players" class="nav-link">Players</a>
+                <a href="/matches" class="nav-link">Matches</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="container dashboard">
+        <div class="dashboard-header">
+            <h2>Dashboard</h2>
+            <p>Welcome to your Tennis Simulation center</p>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h3>Quick Actions</h3>
+            <div class="action-buttons">
+                <a href="/matches#simulate" class="action-btn primary">
+                    <span class="btn-icon">🎾</span>
+                    <span class="btn-text">Simulate Match</span>
+                </a>
+                <a href="/players#add" class="action-btn secondary">
+                    <span class="btn-icon">➕</span>
+                    <span class="btn-text">Add Player</span>
+                </a>
+                <a href="/matches" class="action-btn tertiary">
+                    <span class="btn-icon">📊</span>
+                    <span class="btn-text">View Matches</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Recent Matches -->
+        <div class="recent-matches">
+            <div class="section-header">
+                <h3>Recent Matches</h3>
+                <a href="/matches" class="view-all-link">View All →</a>
+            </div>
+            <div id="recentMatchesList" class="matches-preview">
+                <div class="loading">Loading recent matches...</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/Dashboard.js"></script>
+</body>
+</html>

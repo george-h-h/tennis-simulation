@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tennis Simulation - Player Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Tennis Simulation - Player Management</h1>
+
+        <h2>Add New Player</h2>
+        <form id="playerForm">
+            <div class="form-group">
+                <label for="playerName">Player Name:</label>
+                <input type="text" id="playerName" name="name" required>
+                <div class="error" id="nameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="playerCountry">Country:</label>
+                <div class="country-dropdown">
+                    <div class="country-input-wrapper">
+                        <input type="text" id="playerCountry" class="country-input" placeholder="Search for a country..." autocomplete="off">
+                        <button type="button" class="country-dropdown-button" id="dropdownButton">
+                            <span class="dropdown-arrow">▼</span>
+                        </button>
+                    </div>
+                    <div class="country-dropdown-list" id="countryDropdown"></div>
+                </div>
+                <div class="error" id="countryError">Invalid country</div>
+            </div>
+
+            <div class="form-group">
+                <label>Handedness:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="handednessRight" name="handedness" value="RIGHT" checked>
+                        <label for="handednessRight">Right-handed</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="handednessLeft" name="handedness" value="LEFT">
+                        <label for="handednessLeft">Left-handed</label>
+                    </div>
+                </div>
+                <div class="error" id="handednessError"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Backhand:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="backhandTwoHanded" name="backhand" value="TWO_HANDED" checked>
+                        <label for="backhandTwoHanded">Two-handed</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="backhandOneHanded" name="backhand" value="ONE_HANDED">
+                        <label for="backhandOneHanded">One-handed</label>
+                    </div>
+                </div>
+                <div class="error" id="backhandError"></div>
+            </div>
+
+            <button type="submit" id="submitBtn">Add Player</button>
+            <button type="button" id="cancelBtn" style="background-color: #666;">Cancel</button>
+        </form>
+
+        <div class="success" id="successMessage"></div>
+    </div>
+
+    <div class="container">
+        <h2>Create Match</h2>
+        <form id="matchForm">
+            <div class="form-group">
+                <label for="player1Select">Player 1:</label>
+                <select id="player1Select" required>
+                    <option value="">Select Player 1...</option>
+                </select>
+                <div class="error" id="player1Error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="player2Select">Player 2:</label>
+                <select id="player2Select" required>
+                    <option value="">Select Player 2...</option>
+                </select>
+                <div class="error" id="player2Error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="bestOfSelect">Match Format:</label>
+                <select id="bestOfSelect" required>
+                    <option value="3">Best of 3 Sets</option>
+                    <option value="5">Best of 5 Sets</option>
+                </select>
+                <div class="error" id="bestOfError"></div>
+            </div>
+
+            <button type="submit" id="simulateBtn">Simulate Match</button>
+        </form>
+
+        <div class="success" id="matchSuccessMessage"></div>
+
+        <!-- Game-by-Game Breakdown Section -->
+        <div id="gameBreakdown" class="game-breakdown" style="display: none;">
+            <h3>Game-by-Game Breakdown</h3>
+            <div id="gameBreakdownContent"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Recent Matches</h2>
+        <div id="matchesList" class="matches-list">
+            <div class="loading">Loading matches...</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Players List</h2>
+        <div id="playersList" class="players-list">
+            <div class="loading">Loading players...</div>
+        </div>
+    </div>
+</body>
+</html>

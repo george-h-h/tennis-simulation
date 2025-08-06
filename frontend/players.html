@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tennis Simulation - Player Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>🎾 Tennis Simulation</h1>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/players" class="nav-link active">Players</a>
+                <a href="/matches" class="nav-link">Matches</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Player Management Content -->
+    <div class="container">
+        <div class="page-header">
+            <h2>Player Management</h2>
+            <p>Manage your tennis players</p>
+        </div>
+
+        <!-- Add New Player Form -->
+        <div class="form-section" id="addPlayerSection">
+            <h3>Add New Player</h3>
+            <form id="playerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name:</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                        <div class="error" id="firstNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name:</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                        <div class="error" id="lastNameError"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="playerCountry">Country:</label>
+                    <div class="country-dropdown">
+                        <div class="country-input-wrapper">
+                            <input type="text" id="playerCountry" class="country-input" placeholder="Search for a country..." autocomplete="off">
+                            <button type="button" class="country-dropdown-button" id="dropdownButton">
+                                <span class="dropdown-arrow">▼</span>
+                            </button>
+                        </div>
+                        <div class="country-dropdown-list" id="countryDropdown"></div>
+                    </div>
+                    <div class="error" id="countryError">Invalid country</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Handedness:</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="handednessRight" name="handedness" value="RIGHT" checked>
+                                <label for="handednessRight">Right-handed</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="handednessLeft" name="handedness" value="LEFT">
+                                <label for="handednessLeft">Left-handed</label>
+                            </div>
+                        </div>
+                        <div class="error" id="handednessError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Backhand:</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="backhandTwo" name="backhand" value="TWO_HANDED" checked>
+                                <label for="backhandTwo">Two-handed</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="backhandOne" name="backhand" value="ONE_HANDED">
+                                <label for="backhandOne">One-handed</label>
+                            </div>
+                        </div>
+                        <div class="error" id="backhandError"></div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn">Add Player</button>
+                    <button type="button" id="cancelBtn" style="display: none;">Cancel</button>
+                </div>
+            </form>
+
+            <div class="success" id="successMessage"></div>
+        </div>
+
+        <!-- Player Search and Filters -->
+        <div class="search-section">
+            <div class="search-filters">
+                <div class="search-group">
+                    <input type="text" id="playerSearch" placeholder="Search players...">
+                </div>
+                <div class="filter-group">
+                    <select id="countryFilter">
+                        <option value="">All Countries</option>
+                    </select>
+                    <select id="handednessFilter">
+                        <option value="">All Handedness</option>
+                        <option value="RIGHT">Right-handed</option>
+                        <option value="LEFT">Left-handed</option>
+                    </select>
+                    <select id="backhandFilter">
+                        <option value="">All Backhands</option>
+                        <option value="TWO_HANDED">Two-handed</option>
+                        <option value="ONE_HANDED">One-handed</option>
+                    </select>
+                    <select id="sortFilter">
+                        <option value="">Sort by...</option>
+                        <option value="name">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="country">Country</option>
+                        <option value="rating">Overall Rating (High-Low)</option>
+                        <option value="rating-desc">Overall Rating (Low-High)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Players List -->
+        <div class="players-section">
+            <div class="section-header">
+                <h3>Players (<span id="playerCount">0</span>)</h3>
+            </div>
+            <div id="playersList" class="players-grid">
+                <div class="loading">Loading players...</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/PlayersManager.js"></script>
+</body>
+</html>
