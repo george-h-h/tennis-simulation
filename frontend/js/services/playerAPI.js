@@ -1,12 +1,12 @@
 // API service for player operations
 export class PlayerAPI {
-    static async createPlayer(name, country, handedness, backhand) {
+    static async createPlayer(firstName, lastName, country, handedness, backhand) {
         const response = await fetch('/api/players', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ name, country, handedness, backhand })
+            body: JSON.stringify({ firstName, lastName, country, handedness, backhand })
         });
 
         const result = await response.json();
@@ -18,13 +18,13 @@ export class PlayerAPI {
         return result;
     }
 
-    static async updatePlayer(id, name, country, handedness, backhand) {
+    static async updatePlayer(id, firstName, lastName, country, handedness, backhand) {
         const response = await fetch(`/api/players/${id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ name, country, handedness, backhand })
+            body: JSON.stringify({ firstName, lastName, country, handedness, backhand })
         });
 
         const result = await response.json();

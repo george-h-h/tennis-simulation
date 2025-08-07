@@ -94,8 +94,10 @@ class PlayerService:
             if connection:
                 self.db_config.return_connection(connection)
 
-    def create_player(self, first_name, last_name, country, handedness, backhand):
-        """Create a new player with optimized connection handling."""
+    def create_player(self, first_name, last_name, country, handedness, backhand,
+                     serve_rating=75, return_rating=75, forehand_rating=75, backhand_rating=75,
+                     volley_rating=75, power_rating=75, feel_rating=75, speed_rating=75, clutch_rating=75):
+        """Create a new player with optimized connection handling and optional skill ratings."""
         connection = None
         try:
             connection = self.db_config.get_connection()
@@ -111,7 +113,8 @@ class PlayerService:
                          power_rating, feel_rating, speed_rating, clutch_rating
             """, (
                 first_name, last_name, country, handedness, backhand,
-                75, 75, 75, 75, 75, 75, 75, 75, 75  # Default ratings
+                serve_rating, return_rating, forehand_rating, backhand_rating,
+                volley_rating, power_rating, feel_rating, speed_rating, clutch_rating
             ))
 
             row = cursor.fetchone()

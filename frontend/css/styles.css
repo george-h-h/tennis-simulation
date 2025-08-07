@@ -434,7 +434,453 @@ select:focus {
     padding: 20px;
 }
 
-/* Game-by-Game Breakdown Styles */
+/* Match Breakdown Styles - Professional Tennis Design */
+.match-breakdown {
+    margin-top: 20px;
+    background-color: #1a2332;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+/* Match Header */
+.match-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 30px;
+    background: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+    border-bottom: 1px solid #34495e;
+}
+
+.player-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.player-info {
+    text-align: center;
+}
+
+.player-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.player-ranking {
+    font-size: 12px;
+    color: #bdc3c7;
+    font-weight: 500;
+}
+
+.vs-section {
+    flex: 0 0 200px;
+    text-align: center;
+    margin: 0 20px;
+}
+
+.match-score {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.match-status-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.match-result {
+    background-color: #e74c3c;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Match Navigation Tabs */
+.match-nav-tabs {
+    display: flex;
+    background-color: #2c3e50;
+    border-bottom: 1px solid #34495e;
+    overflow-x: auto;
+}
+
+.match-tab {
+    background: none;
+    border: none;
+    color: #bdc3c7;
+    padding: 15px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+}
+
+.match-tab:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.match-tab.active {
+    color: white;
+    border-bottom-color: #e74c3c;
+    background-color: rgba(231, 76, 60, 0.1);
+}
+
+/* Point by Point Content */
+.point-by-point-content {
+    background-color: #1a2332;
+}
+
+/* Set Navigation Tabs */
+.set-nav-tabs {
+    display: flex;
+    background-color: #34495e;
+    padding: 0 30px;
+}
+
+.set-tab {
+    background: none;
+    border: none;
+    color: #bdc3c7;
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+    margin-right: 10px;
+}
+
+.set-tab:hover {
+    color: white;
+}
+
+.set-tab.active {
+    color: white;
+    border-bottom-color: #3498db;
+    background-color: rgba(52, 152, 219, 0.2);
+}
+
+/* Set Title */
+.set-title {
+    padding: 20px 30px 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 1px;
+    text-align: center;
+    background-color: #1a2332;
+}
+
+/* Point Display Container */
+.point-display-container {
+    padding: 0 30px 30px;
+    background-color: #1a2332;
+}
+
+.point-content {
+    background-color: #2c3e50;
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 400px;
+}
+
+/* Point Items in Professional Style */
+.point-breakdown {
+    margin-bottom: 15px;
+}
+
+.point-breakdown.tiebreak .point-score-line {
+    background-color: rgba(52, 152, 219, 0.15);
+    border-left: 4px solid #3498db;
+}
+
+.point-score-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    margin-bottom: 5px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.point-score-line.lost-serve {
+    background-color: rgba(231, 76, 60, 0.15);
+    border-left: 4px solid #e74c3c;
+}
+
+.point-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    margin: 0;
+    text-align: center;
+}
+
+.serve-indicator {
+    position: absolute;
+    left: 15px;
+    background-color: #e74c3c;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.serve-loss-badge {
+    position: absolute;
+    right: 15px;
+    background-color: #95a5a6;
+    color: white;
+    padding: 3px 6px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.point-time {
+    color: #95a5a6;
+    font-size: 13px;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.game-info {
+    color: #bdc3c7;
+    font-size: 11px;
+    text-align: center;
+    font-style: italic;
+}
+
+/* Add some spacing between point sequences */
+.point-breakdown:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 15px;
+}
+
+/* Tiebreak Styling */
+.tiebreak-header {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    padding: 20px;
+    margin: 30px 0 20px 0;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid rgba(52, 152, 219, 0.3);
+}
+
+.tiebreak-title {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.tiebreak-final-score {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.point-breakdown.tiebreak-point .point-score-line {
+    background-color: rgba(52, 152, 219, 0.1);
+    border-left: 4px solid #3498db;
+}
+
+.point-breakdown.tiebreak-point .serve-indicator {
+    background-color: #3498db;
+    color: white;
+}
+
+.point-breakdown.tiebreak-summary {
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(41, 128, 185, 0.2));
+    border-radius: 8px;
+    padding: 10px 0;
+    margin-top: 10px;
+}
+
+.point-breakdown.tiebreak-summary .point-score-line {
+    background-color: rgba(52, 152, 219, 0.3);
+    border: 2px solid #3498db;
+}
+
+/* No data state */
+.no-data {
+    text-align: center;
+    color: #95a5a6;
+    font-style: italic;
+    padding: 40px 20px;
+    font-size: 16px;
+}
+
+/* Tab Content Styling */
+.tab-content {
+    background-color: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.summary-placeholder {
+    text-align: center;
+    color: #95a5a6;
+    padding: 40px;
+}
+
+/* Statistics Section */
+.stats-container h3 {
+    color: white;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.serve-stats-section h4 {
+    color: #ecf0f1;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.serve-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 40px;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.player-serve-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.player-serve-stats .player-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.vs-divider {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3498db;
+    text-align: center;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.stat-label {
+    color: #bdc3c7;
+    font-size: 14px;
+    min-width: 120px;
+    text-align: right;
+}
+
+.stat-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.stat-bar {
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    flex: 1;
+    max-width: 150px;
+    position: relative;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3498db, #2980b9);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    min-width: 2px;
+}
+
+.stat-value {
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 40px;
+    text-align: right;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .match-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+    
+    .player-card {
+        justify-content: center;
+    }
+    
+    .vs-section {
+        flex: none;
+        margin: 10px 0;
+    }
+    
+    .match-nav-tabs {
+        justify-content: center;
+    }
+    
+    .match-tab {
+        padding: 12px 15px;
+        font-size: 11px;
+    }
+    
+    .set-nav-tabs {
+        padding: 0 20px;
+        justify-content: center;
+    }
+    
+    .point-display-container {
+        padding: 0 20px 20px;
+    }
+    
+    .point-content {
+        padding: 15px;
+    }
+}
+
+/* Game-by-Game Breakdown Styles (Legacy - keeping for compatibility) */
 .game-breakdown {
     margin-top: 20px;
     padding: 20px;

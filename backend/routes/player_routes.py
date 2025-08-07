@@ -61,14 +61,18 @@ def create_player():
             name_parts = data['name'].strip().split(' ', 1)
             first_name = name_parts[0]
             last_name = name_parts[1] if len(name_parts) > 1 else ''
+        elif 'firstName' in data and 'lastName' in data:
+            # Frontend camelCase format
+            first_name = data['firstName']
+            last_name = data['lastName']
         elif 'first_name' in data and 'last_name' in data:
-            # Backend format
+            # Backend underscore format
             first_name = data['first_name']
             last_name = data['last_name']
         else:
             return jsonify({
                 'success': False,
-                'error': 'Missing required field: name (or first_name/last_name)'
+                'error': 'Missing required field: name (or firstName/lastName)'
             }), 400
 
         # Validate other required fields
@@ -117,14 +121,18 @@ def update_player(player_id):
             name_parts = data['name'].strip().split(' ', 1)
             first_name = name_parts[0]
             last_name = name_parts[1] if len(name_parts) > 1 else ''
+        elif 'firstName' in data and 'lastName' in data:
+            # Frontend camelCase format
+            first_name = data['firstName']
+            last_name = data['lastName']
         elif 'first_name' in data and 'last_name' in data:
-            # Backend format
+            # Backend underscore format
             first_name = data['first_name']
             last_name = data['last_name']
         else:
             return jsonify({
                 'success': False,
-                'error': 'Missing required field: name (or first_name/last_name)'
+                'error': 'Missing required field: name (or firstName/lastName)'
             }), 400
 
         # Validate other required fields

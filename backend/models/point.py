@@ -55,7 +55,8 @@ class Point:
             'server_id': self.server.id if self.server else None,
             'game_id': self.game_id,
             'tiebreak_id': self.tiebreak_id,
-            'point_number': self.point_number
+            'point_number': self.point_number,
+            'serve_number': self.serve_number
         }
 
     def get_opponent(self, player):

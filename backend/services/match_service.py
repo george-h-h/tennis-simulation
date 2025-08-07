@@ -300,12 +300,17 @@ class MatchService:
                         backhand=row['winner_backhand']
                     )
 
-                return Match(
+                match = Match(
                     match_id=row['match_id'],
                     player1=player1,
                     player2=player2,
                     winner=winner
                 )
+                
+                # Use SetService to load sets and games (like in get_all_matches)
+                match.sets = self.set_service.get_sets_for_match(match.id, player1, player2)
+                
+                return match
             return None
         except psycopg2.Error as e:
             raise Exception(f"Failed to get match: {e}")

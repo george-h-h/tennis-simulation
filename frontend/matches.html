@@ -288,13 +288,153 @@
             </div>
         </div>
 
-        <!-- Game Breakdown Section -->
-        <div class="game-breakdown" id="gameBreakdown" style="display: none;">
-            <h3>📊 Match Breakdown</h3>
-            <div id="gameBreakdownContent"></div>
+        <!-- Match Breakdown Section -->
+        <div class="match-breakdown" id="matchBreakdown" style="display: none;">
+            <!-- Match Header -->
+            <div class="match-header">
+                <div class="player-card">
+                    <div class="player-info">
+                        <div class="player-name" id="breakdownPlayer1Name">Player 1</div>
+                        <div class="player-ranking" id="breakdownPlayer1Ranking">ATP: --</div>
+                    </div>
+                    <div class="match-status-indicator">
+                        <div class="match-result" id="matchResultIndicator">FINISHED</div>
+                    </div>
+                </div>
+                
+                <div class="vs-section">
+                    <div class="match-score">
+                        <span id="finalScore">0 - 0</span>
+                    </div>
+                </div>
+                
+                <div class="player-card">
+                    <div class="player-info">
+                        <div class="player-name" id="breakdownPlayer2Name">Player 2</div>
+                        <div class="player-ranking" id="breakdownPlayer2Ranking">ATP: --</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Match Navigation Tabs -->
+            <div class="match-nav-tabs">
+                <button class="match-tab" data-tab="summary">SUMMARY</button>
+                <button class="match-tab" data-tab="stats">STATS</button>
+                <button class="match-tab active" data-tab="pointByPoint">POINT BY POINT</button>
+            </div>
+
+            <!-- Summary Content -->
+            <div class="tab-content" id="summaryContent" style="display: none;">
+                <div class="summary-placeholder">
+                    <p>Match summary content coming soon...</p>
+                </div>
+            </div>
+
+            <!-- Stats Content -->
+            <div class="tab-content" id="statsContent" style="display: none;">
+                <div class="stats-container">
+                    <div class="stats-header">
+                        <h3>Match Statistics</h3>
+                    </div>
+                    
+                    <!-- Serve Statistics -->
+                    <div class="serve-stats-section">
+                        <h4>Serve Statistics</h4>
+                        <div class="serve-stats-grid">
+                            <div class="player-serve-stats">
+                                <div class="player-name" id="statsPlayer1Name">Player 1</div>
+                                <div class="stat-row">
+                                    <span class="stat-label">First Serve %</span>
+                                    <div class="stat-bar-container">
+                                        <div class="stat-bar" id="player1FirstServeBar">
+                                            <div class="stat-bar-fill" id="player1FirstServeFill"></div>
+                                        </div>
+                                        <span class="stat-value" id="player1FirstServeValue">0%</span>
+                                    </div>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">First Serve Won %</span>
+                                    <div class="stat-bar-container">
+                                        <div class="stat-bar" id="player1FirstServeWonBar">
+                                            <div class="stat-bar-fill" id="player1FirstServeWonFill"></div>
+                                        </div>
+                                        <span class="stat-value" id="player1FirstServeWonValue">0%</span>
+                                    </div>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">Second Serve Won %</span>
+                                    <div class="stat-bar-container">
+                                        <div class="stat-bar" id="player1SecondServeWonBar">
+                                            <div class="stat-bar-fill" id="player1SecondServeWonFill"></div>
+                                        </div>
+                                        <span class="stat-value" id="player1SecondServeWonValue">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="vs-divider">VS</div>
+
+                            <div class="player-serve-stats">
+                                <div class="player-name" id="statsPlayer2Name">Player 2</div>
+                                <div class="stat-row">
+                                    <span class="stat-label">First Serve %</span>
+                                    <div class="stat-bar-container">
+                                        <div class="stat-bar" id="player2FirstServeBar">
+                                            <div class="stat-bar-fill" id="player2FirstServeFill"></div>
+                                        </div>
+                                        <span class="stat-value" id="player2FirstServeValue">0%</span>
+                                    </div>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">First Serve Won %</span>
+                                    <div class="stat-bar-container">
+                                        <div class="stat-bar" id="player2FirstServeWonBar">
+                                            <div class="stat-bar-fill" id="player2FirstServeWonFill"></div>
+                                        </div>
+                                        <span class="stat-value" id="player2FirstServeWonValue">0%</span>
+                                    </div>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">Second Serve Won %</span>
+                                    <div class="stat-bar-container">
+                                        <div class="stat-bar" id="player2SecondServeWonBar">
+                                            <div class="stat-bar-fill" id="player2SecondServeWonFill"></div>
+                                        </div>
+                                        <span class="stat-value" id="player2SecondServeWonValue">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Point by Point Content -->
+            <div class="tab-content" id="pointByPointContent" style="display: block;">
+                <div class="point-by-point-content">
+                <!-- Set Navigation -->
+                <div class="set-nav-tabs" id="setNavTabs">
+                    <button class="set-tab active" data-set="1">SET 1</button>
+                    <button class="set-tab" data-set="2">SET 2</button>
+                    <button class="set-tab" data-set="3">SET 3</button>
+                </div>
+
+                <!-- Current Set Title -->
+                <div class="set-title" id="currentSetTitle">
+                    POINT BY POINT • SET 1
+                </div>
+
+                <!-- Point by Point Display -->
+                <div class="point-display-container">
+                    <div id="pointByPointDisplay" class="point-content">
+                        <!-- Points will be dynamically generated here -->
+                    </div>
+                </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <script type="module" src="js/MatchManager.js"></script>
+    <script type="module" src="js/MatchManager.js?v=2025080606"></script>
 </body>
 </html>
